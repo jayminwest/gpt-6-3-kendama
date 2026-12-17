@@ -1,0 +1,5 @@
+{
+	"_comment": "check:debt (scripts/check-debt-markers.ts). A TODO/FIXME/HACK/XXX line passes if any trackerPattern (JS regex, case-insensitive) matches it. allowlist entries are path:line strings for markers that must stay uncited. The ratchet only goes down; the script never edits this file.",
+	"trackerPatterns": ["\\bgpt-6-3-kendama-[0-9a-f]{4,}\\b", "#\\d+\\b", "https?://\\S+"],
+	"allowlist": []
+}

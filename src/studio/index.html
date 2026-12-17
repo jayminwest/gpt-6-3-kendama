@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" id="app"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101414"><title>Film Room · Kendama</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/player.css"><link rel="stylesheet" href="/mobile.css"><script type="module" src="/studio.js"></script>
+</head><body>
+<header><div class="wrap mast"><a class="brand" href="#studio"><img src="/mark.svg" width="36" height="36" alt="">Film Room <span>KENDAMA</span></a>
+<nav><a href="#studio" id="studioTab">Studio</a><a href="#library" id="historyTab">Sessions <span id="count">0</span></a></nav>
+<button type="button" id="access" class="outline"><i></i><span id="connection">Connect OpenRouter</span></button></div></header>
+<main class="wrap">
+<p role="alert" id="alert" hidden></p>
+<input type="file" accept="video/mp4,video/quicktime,video/webm,.mov,.m4v" id="file" hidden>
+<section id="home">
+<div class="hero" id="drop"><div class="copy">
+<div class="eyebrow"><b></b> KENDAMA VIDEO COACHING</div>
+<h1>Study your line<span>.</span></h1>
+<p>Slow down the exchange, compare attempts and turn your footage into a practice plan.</p>
+<button type="button" class="primary" data-upload><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose a clip</button><span class="drag">or drop it here</span>
+<small>MOV, MP4 or WebM · 2 min · 256 MiB max</small></div>
+<div class="art"><img src="/kendama.svg" alt="A wooden kendama and orange tama in flight"></div></div>
+<div class="steps"><div><span>01</span><div><strong>Pick a window</strong><p>Trim to the exchange you want to study.</p></div></div><div><span>02</span><div><strong>Check the frames</strong><p>Preview what Astra will see before you pay.</p></div></div><div><span>03</span><div><strong>Review & drill</strong><p>Watch the replay and save your drill card.</p></div></div></div>
+</section>
+<section id="workspace" hidden>
+<div class="heading"><div><a href="#library" class="back">← Sessions</a><h2 id="title">Recording</h2></div><button type="button" class="outline" data-upload>＋ New clip</button></div>
+<div id="progress" hidden role="status"><div class="spinner"></div><span id="phase"></span></div>
+<div id="desk" hidden>
+<div class="columns"><div class="player">
+<div class="toolbar"><div class="switch"><button type="button" id="original">Source</button><button type="button" id="film" disabled>Coaching film</button></div><label><span class="sr">Compare with</span><select id="compare"><option value="">Compare</option></select></label></div>
+<div id="stage"><video playsinline muted preload="metadata" id="mainVideo"></video><video playsinline muted hidden id="reference"></video></div>
+<div class="controls"><input aria-label="Seek" type="range" min="0" max="1" step="any" value="0" id="seek"><div class="row"><button type="button" id="play" aria-label="Play">▶</button><button type="button" id="prev" aria-label="Previous frame">|◀</button><button type="button" id="next" aria-label="Next frame">▶|</button><output id="clock">0.00 / 0.00</output><select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="0.75">¾×</option><option value="1" selected>1×</option></select><button type="button" id="audio" aria-label="Unmute">♫</button><button type="button" id="expand" aria-label="Full screen">⛶</button></div></div>
+<div id="sync" hidden><label>Comparison starts at <input type="number" id="offset" min="0" step="0.01" value="0"> s</label><small>B starts here when A reaches the trim start.</small></div>
+</div>
+<aside class="panel"><div class="eyebrow">01 / SELECTION</div><h3>Set your window</h3>
+<div class="bounds"><label>In · sec<input id="start" type="number" min="0" step="0.01" inputmode="decimal"></label><label>Out · sec<input id="end" type="number" min="0" step="0.01" inputmode="decimal"></label></div>
+<div class="bounds"><button type="button" id="markIn">Set in here</button><button type="button" id="markOut">Set out here</button></div>
+<label>Frame budget<select id="frames"><option value="8">8 · Quick look</option><option value="16">16 · Economy</option><option value="32" selected>32 · Balanced</option><option value="48">48 · Detailed</option><option value="64">64 · Dense</option><option value="96">96 · Maximum</option></select></label>
+<small id="density"></small>
+<label>Coaching focus <span>Optional</span><textarea maxlength="240" id="focus" rows="2" placeholder="e.g. Check my grip after the late flip"></textarea></label>
+<button type="button" id="preview" class="primary">Preview frames →</button><small>Free · No model request</small></aside></div>
+<section id="analysis" hidden><div class="heading"><div><div class="eyebrow">02 / PREVIEW</div><h2 id="sampleTitle">Frames for Astra</h2></div><button type="button" class="outline" id="showFrames">View sheets</button></div>
+<div id="gallery" hidden><div id="sheets"></div><details><summary>Exact prompt</summary><pre id="prompt"></pre></details></div>
+<div id="bill" class="panel"><div><strong>GPT-6.3 Astra · OpenRouter</strong><p>One paid request. Only these images and the prompt leave this workspace. Up to 1,800 completion tokens.</p><button type="button" id="manual" class="outline">Use my own plan · Free</button></div><button type="button" id="analyze" class="primary">Analyze & render</button></div>
+<section id="report" hidden><div class="heading"><div><div class="eyebrow">03 / COACHING</div><h2 id="reportTitle">Coaching plan</h2><p id="line"></p></div><button type="button" class="outline" id="edit">Edit plan</button></div><div id="moments"></div><div id="downloads"></div><small id="usage"></small></section></section>
+</div><button type="button" class="danger" id="remove">Delete session</button>
+</section>
+<section id="history"><div class="heading"><h2 id="historyTitle">Recent sessions</h2><a href="#library" id="all">View all →</a><button type="button" class="outline" data-upload id="new" hidden>＋ New clip</button></div><div id="items"></div></section>
+<footer><span>FILM ROOM &nbsp; / &nbsp; KENDAMA</span><a href="https://github.com/jayminwest/gpt-6-3-kendama" rel="noreferrer">Source on GitHub ↗</a></footer>
+</main>
+<dialog id="modal"><form method="dialog"><button type="submit" class="close" aria-label="Close">×</button></form><h2 id="modalTitle">Confirm</h2><p id="explain"></p><textarea id="editor" aria-label="Coaching plan JSON" hidden></textarea><small id="modalError" role="alert"></small><button type="button" class="primary" id="confirm">Continue</button></dialog>
+</body></html>

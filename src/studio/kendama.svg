@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" fill="none">
+<title>Kendama in flight</title>
+<defs>
+ <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" stroke="#bceacf" stroke-opacity=".115"/></pattern>
+ <linearGradient id="wood"><stop stop-color="#b27541"/><stop offset=".18" stop-color="#ffd9a0"/><stop offset=".39" stop-color="#f2bb79"/><stop offset=".8" stop-color="#b37545"/><stop offset="1" stop-color="#603727"/></linearGradient>
+ <linearGradient id="cups" x2="0" y2="1"><stop stop-color="#ffdd9f"/><stop offset=".27" stop-color="#edb677"/><stop offset=".68" stop-color="#ac6737"/><stop offset="1" stop-color="#663c26"/></linearGradient>
+ <radialGradient id="ball" cx=".32" cy=".2" r=".85"><stop stop-color="#ffac64"/><stop offset=".38" stop-color="#ff6d34"/><stop offset=".77" stop-color="#eb451c"/><stop offset="1" stop-color="#902414"/></radialGradient>
+ <clipPath id="tama"><circle r="63"/></clipPath>
+ <pattern id="grain" width="6" height="23" patternUnits="userSpaceOnUse"><path d="M2 0q-3 8 0 23" stroke="#472a1b" opacity=".13"/></pattern>
+ <path id="handle" d="M-28 32Q-30 15 -5 -77Q0 -83 5 -77Q30 15 28 32Q19 84 23 130L31 137 33 145 25 149Q25 157 43 181L45 194Q0 212 -45 194L-43 181Q-25 157 -25 149L-33 145 -31 137 -23 130Q-19 84 -28 32Z"/>
+</defs>
+<path fill="url(#grid)" d="M0 0h560v430H0z"/>
+<g stroke="#c9f975" opacity=".68"><path d="M55 214C65 -17 325 -46 429 117Q493 219 425 366" stroke-dasharray="5 7" stroke-width="1.7"/><circle cx="55" cy="214" r="4" fill="#c9f975"/><path d="M419 352l6 14 14-6M96 328v20m-10-10h20M480 66v20m-10-10h20M171 72v14m-7-7h14"/></g>
+<path d="M216 206C77 216 59 407 251 394C433 382 499 185 377 118" stroke="#111712" stroke-width="6"/><path d="M216 206C77 216 59 407 251 394C433 382 499 185 377 118" stroke="#e9dcc3" stroke-width="3"/>
+<g transform="translate(240 190) rotate(25)">
+ <use href="#handle" fill="url(#wood)"/><use href="#handle" fill="url(#grain)"/>
+ <path d="M-30 138q30 11 60 0M-25 150q25 9 50 0M-41 181q41 16 82 0" stroke="#673820" stroke-width="2" opacity=".75"/>
+ <path d="M-22 87q22 9 44 0v14q-22 9-44 0z" fill="#242421"/><path d="M-22 104q22 9 44 0v3q-22 9-44 0z" fill="#fb6637"/>
+ <path d="M-112 -54L-99 -55Q-61 -22 -39 -24L34 -24Q65 -23 96 -47H106V47H96Q58 22 34 24H-39Q-65 23 -99 55H-112Z" fill="url(#cups)"/>
+ <path d="M-99 -54V54M96 -47V47M-48 -25V25M47 -26V26" stroke="#663a22" stroke-width="3" opacity=".6"/>
+ <path d="M-95 -40Q-61 -13 -37 -14H42Q65 -14 94 -35M-94 -37Q-63 -10 -36 -12H44Q67 -12 94 -32" stroke="#fff3c5" opacity=".4"/>
+ <ellipse cx="-112" rx="13" ry="54" fill="#fbd39c"/><ellipse cx="-113" rx="9" ry="47" fill="#9f6039"/>
+ <circle cx="-14" cy="15" r="5" fill="#462616"/>
+</g>
+<g transform="translate(381 110) rotate(-19)"><circle r="63" fill="url(#ball)"/><g clip-path="url(#tama)"><path d="M-68 9Q0 51 68 9" stroke="#1c2421" stroke-width="19"/><path d="M-68 -6Q0 36 68 -6" stroke="#fff0cc" stroke-width="6"/><path d="M-68 26Q0 68 68 26" stroke="#fff0cc" stroke-width="5"/></g><ellipse cy="56" rx="19" ry="6" fill="#ffac64"/><ellipse cy="57" rx="14" ry="4" fill="#2b221b"/></g>
+<g stroke="#d6fe8d" stroke-width="2"><path d="M302 67V32h35m90 0h35v35m0 90v35h-35m-90 0h-35v-35"/></g>
+</svg>

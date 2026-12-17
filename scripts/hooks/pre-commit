@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs the full check:all before every commit. If a gate is too slow for this
+# hook, make the gate faster; do not skip it here. Installed by `bun install`
+# (the prepare script sets core.hooksPath).
+set -euo pipefail
+# git exports GIT_DIR and friends to hooks; clear them so tools inside the gates
+# see this checkout the normal way.
+exec env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_PREFIX bun run check:all

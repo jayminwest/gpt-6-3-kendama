@@ -1,0 +1,183 @@
+@media (max-width: 900px) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: 14px;
+	}
+	.panel {
+		padding: 18px;
+	}
+	.brand span {
+		display: none;
+	}
+	.copy {
+		padding-left: 32px;
+	}
+	.hero {
+		min-height: 375px;
+	}
+	.steps {
+		gap: 10px;
+	}
+	.steps > div {
+		gap: 8px;
+	}
+	.toolbar {
+		padding: 9px;
+	}
+	.toolbar select {
+		max-width: 115px;
+	}
+	.switch button {
+		font-size: 13px;
+		padding: 0 9px;
+	}
+	#items {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.controls {
+		padding: 6px 10px;
+	}
+	.row output {
+		font-size: 12px;
+		margin-left: 3px;
+	}
+}
+@media (max-width: 740px) {
+	.wrap {
+		width: calc(100% - 32px);
+	}
+	.mast {
+		height: auto;
+		flex-wrap: wrap;
+		gap: 0;
+		padding-top: 14px;
+	}
+	.brand {
+		font-size: 20px;
+		gap: 8px;
+	}
+	.brand img {
+		width: 31px;
+		height: 31px;
+	}
+	nav {
+		order: 3;
+		width: 100%;
+		gap: 28px;
+		margin-top: 7px;
+	}
+	nav a {
+		line-height: 42px;
+	}
+	#access {
+		font-size: 12px;
+		padding: 0 10px;
+		min-height: 37px;
+	}
+	main {
+		padding: 20px 0;
+	}
+	.hero,
+	.columns,
+	#items,
+	#moments,
+	.steps {
+		grid-template-columns: 1fr;
+	}
+	.copy {
+		padding: 20px 22px 28px;
+	}
+	.art {
+		grid-row: 1;
+		justify-content: center;
+		height: 196px;
+		mask-image: linear-gradient(black 78%, transparent);
+	}
+	.art img {
+		height: 100%;
+		width: auto;
+	}
+	.drag {
+		display: none;
+	}
+	.copy button {
+		width: 100%;
+	}
+	.copy p {
+		margin-bottom: 23px;
+		font-size: 16px;
+	}
+	.copy small {
+		text-align: center;
+		font-size: 12px;
+	}
+	h1 {
+		font-size: clamp(35px, 9.7vw, 55px);
+		margin: 11px 0;
+	}
+	.eyebrow {
+		font-size: 10px;
+	}
+	.steps {
+		padding: 24px 5px;
+		gap: 18px;
+	}
+	.steps p {
+		margin: 2px 0 0;
+	}
+	.steps > div {
+		gap: 16px;
+	}
+	.heading {
+		margin: 24px 0 14px;
+	}
+	.heading .outline {
+		font-size: 13px;
+		padding: 0 10px;
+	}
+	.controls button {
+		min-width: 36px;
+		padding: 0 5px;
+	}
+	.controls select {
+		width: 62px;
+		padding: 4px;
+		margin-right: 0;
+	}
+	.row output {
+		font-size: 11px;
+	}
+	#stage {
+		height: clamp(285px, 44svh, 480px);
+	}
+	#bill {
+		display: block;
+	}
+	:where(#bill) button.primary {
+		margin-top: 15px;
+		width: 100%;
+	}
+	.panel {
+		padding: 20px;
+	}
+	footer span {
+		letter-spacing: 0.7px;
+	}
+	footer {
+		font-size: 12px;
+	}
+	.toolbar {
+		gap: 5px;
+	}
+	.switch {
+		gap: 0;
+	}
+	.toolbar select {
+		max-width: 98px;
+		font-size: 12px;
+	}
+	.switch button {
+		font-size: 12px;
+		padding: 0 7px;
+	}
+}

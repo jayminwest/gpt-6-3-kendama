@@ -1,0 +1,7 @@
+{
+	"_comment": "Per-file size budgets enforced by scripts/check-file-sizes.ts. Production `.ts`/`.tsx` files count non-blank, non-comment SLOC against `threshold`, with an absolute ceiling of `hardCap`. Test files (`*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `**/__tests__/**`) count raw lines against `testThreshold`. Files over their default need a `{ \"limit\": N, \"reason\": \"...\" }` entry in `budgets` (human-reviewed only; agents never add entries). The ratchet only goes DOWN; stale entries fail.",
+	"threshold": 450,
+	"hardCap": 750,
+	"testThreshold": 1000,
+	"budgets": {}
+}

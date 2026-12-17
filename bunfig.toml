@@ -1,0 +1,3 @@
+# Test discovery is bun's default: *.test.ts next to the file under test.
+[test]
+coverageSkipTestFiles = true
