@@ -2,6 +2,7 @@ import type { Session, Summary } from "./library.ts";
 import { controls, field, jump, node, pause, playClip, setPlayback, text } from "./playback.ts";
 
 let connected = false;
+let sponsored = false;
 let entries: Summary[] = [];
 let current: Session;
 let timer = 0;
@@ -24,7 +25,8 @@ async function api<T>(
 	method = body === undefined ? "GET" : "POST",
 ): Promise<T> {
 	const r = await fetch(path, { method, body, headers: { "X-Film-Room": "1" } });
-	if (r.status === 401) throw new Error("Sign in to exe.dev again.");
+	if (r.status === 401)
+		throw new Error("Access expired. Reopen your workspace or request a new invitation.");
 	const data = await r.json();
 	if (!r.ok) throw new Error(data.error || "Request failed.");
 	return data as T;
@@ -111,11 +113,16 @@ function tile(item: Summary) {
 	return a;
 }
 async function list() {
-	const data = await api<{ connected: boolean; sessions: Summary[] }>("/api");
+	const data = await api<{ connected: boolean; sponsored?: boolean; sessions: Summary[] }>("/api");
 	connected = data.connected;
+	sponsored = !!data.sponsored;
+	node("access").disabled = sponsored;
 	entries = data.sessions;
 	text("count", String(entries.length));
-	text("connection", connected ? "OpenRouter linked" : "Connect OpenRouter");
+	text(
+		"connection",
+		sponsored ? "Astra sponsored" : connected ? "OpenRouter linked" : "Connect OpenRouter",
+	);
 	document.querySelector("i")?.classList.toggle("connected", connected);
 	const all = location.hash === "#library";
 	const visible = entries.slice(0, all ? entries.length : 3);
@@ -229,7 +236,10 @@ function preview() {
 	text("showFrames", saved ? "View sheets" : "Hide sheets");
 	node("report").hidden = !saved;
 	node("bill").hidden = saved;
-	text("analyze", connected ? "Analyze & render" : "Connect OpenRouter");
+	text(
+		"analyze",
+		sponsored ? "Use sponsored analysis" : connected ? "Analyze & render" : "Connect OpenRouter",
+	);
 	if (saved) report(r);
 }
 async function refresh(id: string, init = false) {
@@ -331,8 +341,8 @@ function bind() {
 		connected
 			? dialog(
 					"Send to Astra?",
-					`Send ${current.study?.count} frames and the prompt to OpenRouter. This spends credits once and renders locally on the server. Token limits are not a dollar cap.`,
-					"Run paid analysis",
+					`Send ${current.study?.count} frames and the prompt to OpenRouter. This uses ${sponsored ? "your host’s sponsored" : "your"} credits once and renders locally on the server.`,
+					sponsored ? "Use sponsored credits" : "Run paid analysis",
 					() => submit("analyze"),
 				)
 			: access();

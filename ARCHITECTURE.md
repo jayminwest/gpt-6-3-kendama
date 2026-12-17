@@ -46,6 +46,10 @@ no API credentials or network inference. `--offline` and `--preview` never load 
 
 `Library` owns media and job state. Uploads are addressed by content; preview and offline render use the same `coach` interface as the CLI in a subprocess so FFmpeg doesn't block playback. A paid submission must reference the active preview key. `analyzePreview` sends the stored sheets, not re-sampled footage. An existing response blocks a second charge. There is one active job per workspace, no distributed queue. A process restart ends active work; completed plans and films persist. The browser uses same-origin requests and range reads, never a direct model call. The session index exposes the last selection per clip; earlier plans stay in the content cache.
 
+## Guest deployment
+
+Guest mode runs on a separate origin and data root, never on the owner proxy. `Invites` owns the SQLite pass ledger. Random invitation, sponsor and browser values are stored only as digests. An explicit acceptance atomically replaces an invitation with a new browser cookie. The API revalidates the pass before selecting a room. A separate single-use sponsor link authorizes a dedicated OpenRouter key via `Sponsors` and `Access`; it cannot grant room membership. Sponsorship is limited to the corresponding pass and does not fall back to a server key.
+
 ## Adding things
 
 - **A capability:** add it to the core with tests. Then expose it from each

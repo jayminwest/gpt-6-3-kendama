@@ -12,16 +12,16 @@ export class Access {
 		private exchange: typeof fetch = fetch,
 		private defaultKey?: string,
 	) {}
-	connect() {
+	connect(sponsor = false) {
 		const state = random();
 		const verifier = random();
 		this.pending = { state, verifier, until: Date.now() + 600000 };
 		const params = new URLSearchParams({
-			callback_url: `${this.origin}/callback`,
+			callback_url: `${this.origin}/${sponsor ? "sponsored" : "callback"}`,
 			state,
 			code_challenge: createHash("sha256").update(verifier).digest("base64url"),
 			code_challenge_method: "S256",
-			key_label: "Kendama Film Room",
+			key_label: sponsor ? "Film Room guest pass" : "Kendama Film Room",
 			limit: "2.00",
 			expiration: "30-days",
 		});

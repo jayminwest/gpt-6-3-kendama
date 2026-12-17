@@ -97,6 +97,21 @@ ssh my-vm.exe.xyz '~/.local/bin/gpt-6-3-kendama coach kendama/clip.mov --offline
 
 This explicitly transfers the full clip and job folder to the VM. Skip that step to keep video on your machine. For new analyses performed directly on the VM, configure OpenRouter there separately. You can use `--preview` and `--offline` without credentials.
 
+## Invite a friend without an account
+
+Keep the owner VM private. Use a **separate, empty** exe.dev VM for guests with the same dependencies. Deploy with `scripts/deploy.sh my-guest.exe.xyz --guests`. Check that the guest service is active and the guest gate is enabled before using `ssh exe.dev share set-public my-guest` **only for that dedicated guest VM**. The guest landing page is public; the studio, media and API require an accepted invitation. Never switch the owner proxy to public.
+
+```sh
+ssh my-guest.exe.xyz '~/.local/bin/film-invite create'
+ssh my-guest.exe.xyz '~/.local/bin/film-invite list'
+ssh my-guest.exe.xyz '~/.local/bin/film-invite sponsor PASS_ID'
+ssh my-guest.exe.xyz '~/.local/bin/film-invite revoke PASS_ID'
+```
+
+Send only the `create` URL. The first person to press Accept gets a separate workspace in that browser for 30 days. Unused links expire after 72 hours. Link previews do not accept an invitation. Use a normal browser, not an in-app preview; clearing cookies loses access. Revoking a pass ends access on the next request, not an already-running job, and does not erase files or revoke a provider key.
+
+**Optional sponsorship:** Open the separate `sponsor` URL yourself. Verify the proposed $2 total key limit and 30-day expiry in OpenRouter before approving. The resulting dedicated key is held only in guest server memory and pays for Astra requests confirmed by this guest, not other workspaces. It does not give the sponsor a guest login or give the guest the key. Refresh the guest page after approval. Service restart clears sponsorship. To stop charges revoke the guest key at [OpenRouter](https://openrouter.ai/keys); generate another sponsor link to reconnect. Without sponsorship, replay, preview, comparisons and manual rendering still work without signup.
+
 ## Development
 
 `bun run verify` runs the same gates as the hook and CI, including an offline Pi request test and real FFmpeg export. See [architecture](ARCHITECTURE.md), [CLI contract](docs/cli.md), [agent instructions](AGENTS.md) and [changelog](CHANGELOG.md). [MIT](LICENSE).

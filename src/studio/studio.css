@@ -381,3 +381,19 @@ footer span:first-child {
 	color: #94a29d;
 	font-size: 10px;
 }
+.invite {
+	max-width: 540px;
+	padding-top: 10vh;
+}
+.invite .panel {
+	padding: clamp(22px, 5vw, 40px);
+	margin-top: 32px;
+}
+.invite .panel h2,
+.invite .primary,
+.invite small {
+	margin: 24px 0 14px;
+}
+.invite #notice {
+	color: #ffa284;
+}

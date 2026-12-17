@@ -3,12 +3,15 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { AppError } from "../errors.ts";
 import { Access } from "./access.ts";
+import { guestGate, Invites } from "./invites.ts";
 import { Library, limit } from "./library.ts";
+import { Sponsors } from "./sponsor.ts";
 
 interface Config {
 	origin: string;
 	root: string;
 	hosted: boolean;
+	invites?: Invites;
 	key?: string;
 }
 interface Room {
@@ -69,7 +72,7 @@ async function download(file: string, request: Request) {
 	return new Response(blob.slice(start, end + 1), { status: 206, headers: meta });
 }
 
-async function api(req: Request, url: URL, { library, access }: Room) {
+async function api(req: Request, url: URL, { library, access }: Room, funded?: Access) {
 	const path = url.pathname;
 	const method = req.method;
 	if (path === "/callback" && method === "GET") {
@@ -82,7 +85,11 @@ async function api(req: Request, url: URL, { library, access }: Room) {
 		return Response.json({});
 	}
 	if (path === "/api" && method === "GET")
-		return Response.json({ sessions: library.list(), connected: !!access.ask });
+		return Response.json({
+			sessions: library.list(),
+			connected: !!(funded ?? access).ask,
+			...(funded ? { sponsored: true } : {}),
+		});
 	if (path === "/upload" && method === "POST") {
 		const id = library.upload(
 			url.searchParams.get("name") || "Recording",
@@ -90,7 +97,7 @@ async function api(req: Request, url: URL, { library, access }: Room) {
 		);
 		return Response.json({ id });
 	}
-	return session(req, path, { library, access });
+	return session(req, path, { library, access: funded ?? access });
 }
 
 async function session(req: Request, path: string, { library, access }: Room) {
@@ -116,16 +123,25 @@ function validOrigin(req: Request, origin: string) {
 	);
 }
 
+async function identity(req: Request, config: Config, host: string, sponsors?: Sponsors) {
+	const authority = req.headers.get(config.hosted ? "x-forwarded-host" : "host");
+	if (authority !== host || !validOrigin(req, config.origin))
+		return new Response("Invalid origin", { status: 403 });
+	if (config.invites) return sponsors?.route(req) ?? guestGate(req, config.invites);
+	if (!config.hosted) return "local";
+	return req.headers.get("x-exedev-userid") || new Response("Private workspace", { status: 403 });
+}
+
 export async function handler(config: Config) {
 	const files = await assets();
 	const rooms = new Map<string, Room>();
 	const host = new URL(config.origin).host;
-	const localKey = config.hosted ? undefined : config.key;
+	const localKey = config.hosted || config.invites ? undefined : config.key;
+	const sponsors = config.invites ? new Sponsors(config.invites, config.origin) : undefined;
+	if (sponsors && import.meta.main) setInterval(() => sponsors.sweep(), 60000).unref();
 	async function route(req: Request) {
-		const user = config.hosted ? req.headers.get("x-exedev-userid") : "local";
-		const authority = config.hosted ? req.headers.get("x-forwarded-host") : req.headers.get("host");
-		if (!user || authority !== host) return new Response("Private workspace", { status: 403 });
-		if (!validOrigin(req, config.origin)) return new Response("Invalid origin", { status: 403 });
+		const user = await identity(req, config, host, sponsors);
+		if (typeof user !== "string") return user;
 		const url = new URL(req.url);
 		const file = files.get(url.pathname);
 		if (file) return new Response(file);
@@ -138,7 +154,7 @@ export async function handler(config: Config) {
 			};
 			rooms.set(user, room);
 		}
-		return api(req, url, room);
+		return api(req, url, room, sponsors?.forUser(user));
 	}
 	return async (req: Request) => {
 		try {
@@ -163,12 +179,16 @@ if (import.meta.main) {
 	if (hosted && !/^https:\/\/[a-z0-9-]+\.exe\.xyz$/.test(origin))
 		throw new Error("Expected a private exe.dev HTTPS origin.");
 	const root = process.env.KENDAMA_DATA ?? join(homedir(), ".local", "share", "kendama-films");
+	const guests = process.env.KENDAMA_GUESTS === "1";
+	if (guests && (!hosted || !process.env.KENDAMA_DATA))
+		throw new Error("Guests require a separate data directory and HTTPS proxy.");
+	const invites = guests ? new Invites(root) : undefined;
 	Bun.serve({
 		port,
 		hostname: hosted ? "0.0.0.0" : "127.0.0.1",
 		maxRequestBodySize: limit,
 		idleTimeout: 180,
-		fetch: await handler({ origin, root, hosted, key: process.env.OPENROUTER_API_KEY }),
+		fetch: await handler({ origin, root, hosted, invites, key: process.env.OPENROUTER_API_KEY }),
 	});
 	console.log(`Film room: ${origin}`);
 }
